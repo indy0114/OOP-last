@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 479 318" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Subtle Center Glow" cx="239.5" cy="159" rx="239.5" ry="159" fill="url(#paint0_radial_0_6)"/>
+<defs>
+<radialGradient id="paint0_radial_0_6" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(239.5 159) scale(239.5 159)">
+<stop stop-color="#4F3BAD" stop-opacity="0.16"/>
+<stop offset="1" stop-color="#080809" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
