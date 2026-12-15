@@ -15,7 +15,7 @@ function ProjectCard({ project }) {
       <span className="card-accent" />
       <div className="project-title-row">
         <h3>{project.title}</h3>
-        {project.link && <span aria-hidden="true">��</span>}
+        {project.link && <span aria-hidden="true">↗</span>}
       </div>
       <p>{project.description}</p>
       {project.tags.length > 0 && (
