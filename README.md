@@ -38,7 +38,14 @@
 | 잘못된 데이터 | 공백 제목, 빈 태그, 상대 링크 또는 중복 ID | 생성 시 거부 | 각 요청에서 `TypeError` 확인 |
 | 확장 | 테스트 데이터에 Python 태그를 가진 샘플 추가 | Python을 태그로 선택할 수 있고 해당 항목만 반환 | 태그 후보에 Python이 한 번 추가되고 샘플 1개 반환 |
 
-브라우저에서 재현하려면 Projects로 이동해 Technology에서 `Node.js`를 선택한다. N-CUBE와 Logue가 표시된다. Search projects에 `study resources`를 입력하면 N-CUBE만 남고, `zzzz`로 바꾸면 빈 결과 메시지가 나타난다. Clear filters를 누르면 입력과 태그가 초기화되고 4개가 표시된다.
+공개 GitHub Pages를 Chrome에서 열어 다음 순서로 확인했다. [배포 실행 결과](https://github.com/indy0114/OOP-last/actions/runs/49484446714)
+
+| 브라우저 조작 | 예상 결과 | 실제 확인 결과 |
+| --- | --- | --- |
+| Technology에서 `Node.js` 선택 | 해당 태그를 가진 카드 2개 | N-CUBE, Logue 표시 |
+| Search projects에 ` StuDy ReSouRCes ` 입력 | 두 조건을 만족하는 카드 1개 | N-CUBE만 표시 |
+| 검색어를 `zzzz`로 변경 | 카드 0개 및 안내 문구 | `No projects match your filters.` 표시 |
+| Clear filters 클릭 | 검색어와 태그를 비우고 목록 복원 | 두 입력 초기화 및 원래 순서로 카드 4개 표시 |
 
 ## 실행 및 수정
 
