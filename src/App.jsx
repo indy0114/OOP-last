@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import ProjectBrowser from './projects/ProjectBrowser.jsx'
 
 const navItems = ['about', 'skills', 'projects', 'contact']
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}`
@@ -28,34 +29,6 @@ const skillGroups = [
       { name: 'Git/GitHub', level: 2 },
     ],
   },
-]
-
-const projects = [
-  {
-    title: 'QUIZZLY',
-    description: 'Interactive quiz platform with a React interface and FastAPI backend.',
-    stack: ['React', 'FastAPI'],
-    link: 'https://github.com/indy0114/2026-OSS-group5-project',
-  },
-  {
-    title: 'N-CUBE-2025 summer project',
-    description: 'School material sharing platform for students to upload and access study resources.',
-    stack: ['React', 'Node.JS', 'Express'],
-    link: 'https://github.com/Hjl1436/N-CUBE-2025-summer_team3',
-  },
-  {
-    title: 'Logue',
-    description: 'Blogging and archiving platform for sharing personal projects, music, reviews, essays, and other media.',
-    stack: ['React', 'Node.JS', 'Express'],
-    link: '',
-  },
-  {
-    title: 'Working...',
-    description: 'Working hard on it!',
-    stack: [''],
-    link: '',
-  },
-  
 ]
 
 const contactLinks = {
@@ -116,8 +89,8 @@ function Header({ activeSection }) {
   }, [activeSection])
 
   return (
-    <header className="site-header" aria-label="주요 메뉴">
-      <a className="brand" href="#about" aria-label="첫 화면으로 이동">SDH.</a>
+    <header className="site-header" aria-label="�ֿ� �޴�">
+      <a className="brand" href="#about" aria-label="ù ȭ������ �̵�">SDH.</a>
       <span className="nav-spacer" aria-hidden="true" />
       <nav ref={navRef}>
         {navItems.map((item) => (
@@ -147,7 +120,7 @@ function SectionHeading({ eyebrow, title, description }) {
 
 function SkillLevel({ level }) {
   return (
-    <span className="skill-level" aria-label={`숙련도 ${level}단계`}>
+    <span className="skill-level" aria-label={`���õ� ${level}�ܰ�`}>
       <span className="skill-dots" aria-hidden="true">
         {Array.from({ length: level }, (_, index) => (
           <img key={index} src={asset('level-dot.svg')} alt="" />
@@ -162,7 +135,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('about')
   const [copyLabel, setCopyLabel] = useState('Email')
 
-  useEffect(() => { // 화면에 보이는 섹션을 감지해 네비게이션의 활성 메뉴를 변경
+  useEffect(() => { // ȭ�鿡 ���̴� ������ ������ �׺���̼��� Ȱ�� �޴��� ����
     let frame
 
     const updateActiveSection = () => {
@@ -191,7 +164,7 @@ function App() {
     }
   }, [])
 
-  useEffect(() => { // 마우스 휠 방향을 감지해 이전 또는 다음 섹션으로 부드럽게 이동
+  useEffect(() => { // ���콺 �� ������ ������ ���� �Ǵ� ���� �������� �ε巴�� �̵�
     const desktop = window.matchMedia('(min-width: 681px)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let wheelAmount = 0
@@ -259,7 +232,7 @@ function App() {
             <p className="eyebrow">SOFTWARE DEVELOPER</p>
             <h1>SEOL DONGHWAN<br />PORTFOLIO</h1>
             <p className="hero-description">Computer Science, Hankuk University of Foreign Studies</p>
-            <a className="explore-button" href="#skills">EXPLORE <span aria-hidden="true">↗</span></a>
+            <a className="explore-button" href="#skills">EXPLORE <span aria-hidden="true">��</span></a>
           </div>
           <a className="scroll-cue" href="#skills"><span>SCROLL</span><i /></a>
         </section>
@@ -284,7 +257,7 @@ function App() {
                 </article>
               ))}
             </div>
-            <p className="level-key"><span>○ FAMILIAR</span><span>○ ○ PROFICIENT</span><span>○ ○ ○ CORE</span></p>
+            <p className="level-key"><span>�� FAMILIAR</span><span>�� �� PROFICIENT</span><span>�� �� �� CORE</span></p>
           </div>
         </section>
 
@@ -296,25 +269,7 @@ function App() {
               title="PROJECTS"
               description="A selection of projects focused on practical problem solving and clean implementation."
             />
-            <div className="project-grid">
-              {projects.map((project) => {
-                const Card = project.link ? 'a' : 'article'
-                const linkProps = project.link
-                  ? { href: project.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${project.title} 프로젝트 열기` }
-                  : {}
-
-                return (
-                  <Card className="project-card" key={project.title} {...linkProps}>
-                    <span className="card-accent" />
-                    <div className="project-title-row"><h3>{project.title}</h3><span aria-hidden="true">↗</span></div>
-                    <p>{project.description}</p>
-                    <div className="project-stack">
-                      {project.stack.map((item) => <span key={item}>{item}</span>)}
-                    </div>
-                  </Card>
-                )
-              })}
-            </div>
+            <ProjectBrowser />
           </div>
         </section>
 
@@ -324,18 +279,18 @@ function App() {
             <SectionHeading eyebrow="GET IN TOUCH" title="CONTACT" />
             <div className="contact-actions">
               <button className="contact-button email" type="button" onClick={copyEmail}>
-                <span className="contact-icon text-icon">@</span><strong>{copyLabel}</strong><span aria-hidden="true">↗</span>
+                <span className="contact-icon text-icon">@</span><strong>{copyLabel}</strong><span aria-hidden="true">��</span>
               </button>
               <a className="contact-button" href={contactLinks.discord} target="_blank" rel="noopener noreferrer">
-                <span className="contact-icon"><img src={asset('discord-icon.png')} alt="" /></span><strong>Discord</strong><span aria-hidden="true">↗</span>
+                <span className="contact-icon"><img src={asset('discord-icon.png')} alt="" /></span><strong>Discord</strong><span aria-hidden="true">��</span>
               </a>
               <a className="contact-button" href={contactLinks.github} target="_blank" rel="noopener noreferrer">
-                <span className="contact-icon"><img src={asset('github-icon.png')} alt="" /></span><strong>GitHub</strong><span aria-hidden="true">↗</span>
+                <span className="contact-icon"><img src={asset('github-icon.png')} alt="" /></span><strong>GitHub</strong><span aria-hidden="true">��</span>
               </a>
             </div>
-            <p className="contact-note">EMAIL COPIES TO CLIPBOARD · SOCIAL BUTTONS OPEN LINKS</p>
+            <p className="contact-note">EMAIL COPIES TO CLIPBOARD �� SOCIAL BUTTONS OPEN LINKS</p>
           </div>
-          <footer>© 2026 SDH.</footer>
+          <footer>�� 2026 SDH.</footer>
         </section>
       </main>
     </div>
